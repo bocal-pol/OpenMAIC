@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 
 const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
-const publishScript = resolve(repositoryRoot, '.github/scripts/publish-openmaic-skill.sh');
+const publishScript = resolve(repositoryRoot, '.forgejo/scripts/publish-openmaic-skill.sh');
 const packageJsonPath = resolve(repositoryRoot, 'package.json');
 const semverPackageJsonPath = createRequire(packageJsonPath).resolve('semver/package.json');
 const fixtureRoot = mkdtempSync(resolve(tmpdir(), 'clawhub-publish-test-'));

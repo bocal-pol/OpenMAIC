@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 
 const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
-const scriptPath = resolve(repositoryRoot, '.github/scripts/check-clawhub-version.mjs');
-const publishScriptPath = resolve(repositoryRoot, '.github/scripts/publish-openmaic-skill.sh');
-const workflowPath = resolve(repositoryRoot, '.github/workflows/publish-openmaic-skill.yml');
+const scriptPath = resolve(repositoryRoot, '.forgejo/scripts/check-clawhub-version.mjs');
+const publishScriptPath = resolve(repositoryRoot, '.forgejo/scripts/publish-openmaic-skill.sh');
+const workflowPath = resolve(repositoryRoot, '.forgejo/workflows/publish-openmaic-skill.yml');
 const packageJsonPath = resolve(repositoryRoot, 'package.json');
 const requireFromRoot = createRequire(packageJsonPath);
 const semverPackageJsonPath = requireFromRoot.resolve('semver/package.json');
@@ -214,7 +214,7 @@ describe('check-clawhub-version', () => {
       String.raw`if \[\[ "\$source_tree" != "\$main_tree" \]\]; then`,
       String.raw`handle_divergence "skills/openmaic changed on main"`,
       String.raw`fi`,
-      String.raw`bash \.github/scripts/publish-openmaic-skill\.sh`,
+      String.raw`bash \.forgejo/scripts/publish-openmaic-skill\.sh`,
     ].join(String.raw`\s+`);
     expect(publishJob).toMatch(new RegExp(publishSequence));
     expect(publishJob.match(/publish-openmaic-skill\.sh/g)).toHaveLength(2);

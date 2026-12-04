@@ -54,7 +54,7 @@ export function readManifest(name) {
   return JSON.parse(readFileSync(join(PACKAGES_DIRECTORY, name, 'package.json'), 'utf8'));
 }
 
-const PUBLISH_WORKFLOW = '.github/workflows/publish-packages.yml';
+const PUBLISH_WORKFLOW = '.forgejo/workflows/publish-packages.yml';
 
 /**
  * Fail if this list has drifted from what actually exists on disk, or from the

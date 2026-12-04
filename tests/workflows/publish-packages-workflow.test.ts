@@ -21,7 +21,7 @@ interface Workflow {
 }
 
 const workflowSource = readFileSync(
-  resolve(process.cwd(), '.github/workflows/publish-packages.yml'),
+  resolve(process.cwd(), '.forgejo/workflows/publish-packages.yml'),
   'utf8',
 );
 

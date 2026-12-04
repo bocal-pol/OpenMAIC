@@ -22,7 +22,7 @@ interface Workflow {
   jobs: Record<string, WorkflowJob>;
 }
 
-const workflowSource = readFileSync(resolve(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
+const workflowSource = readFileSync(resolve(process.cwd(), '.forgejo/workflows/ci.yml'), 'utf8');
 const rootPackage = JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf8')) as {
   devDependencies?: Record<string, string>;
 };

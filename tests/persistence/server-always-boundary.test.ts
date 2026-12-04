@@ -48,7 +48,7 @@ const CONFIG_FILES = [
   'docker-compose.defaults.env',
   '.env.example',
   'package.json',
-  '.github/workflows/ci.yml',
+  '.forgejo/workflows/ci.yml',
 ];
 const CODE_EXTENSION = /\.(?:[cm]?[jt]sx?)$/;
 const SKIPPED_DIRECTORIES = new Set(['node_modules', 'dist', '.next', 'test', 'tests', 'out']);

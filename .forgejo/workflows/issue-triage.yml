@@ -56,7 +56,7 @@ jobs:
           script: |
             const { mkdir, writeFile } = require('node:fs/promises');
             const { pathToFileURL } = require('node:url');
-            const triage = await import(pathToFileURL(`${process.cwd()}/.github/scripts/issue-triage.mjs`));
+            const triage = await import(pathToFileURL(`${process.cwd()}/.forgejo/scripts/issue-triage.mjs`));
             const issueNumber = triage.parseIssueNumber(
               context.eventName === 'workflow_dispatch' ? process.env.ISSUE_INPUT : context.payload.issue.number
             );
@@ -107,8 +107,8 @@ jobs:
           safety-strategy: drop-sudo
           allow-users: '*'
           codex-home: ${{ runner.temp }}/issue-triage-codex
-          prompt-file: .github/triage/prompt.md
-          codex-args: '["--ephemeral", "--output-schema", ".github/triage/output.schema.json"]'
+          prompt-file: .forgejo/triage/prompt.md
+          codex-args: '["--ephemeral", "--output-schema", ".forgejo/triage/output.schema.json"]'
 
   report:
     needs: analyze
@@ -134,7 +134,7 @@ jobs:
           script: |
             const { readFile, mkdir, writeFile } = require('node:fs/promises');
             const { pathToFileURL } = require('node:url');
-            const triage = await import(pathToFileURL(`${process.cwd()}/.github/scripts/issue-triage.mjs`));
+            const triage = await import(pathToFileURL(`${process.cwd()}/.forgejo/scripts/issue-triage.mjs`));
             const snapshot = JSON.parse(await readFile('triage-context/context.json', 'utf8'));
             const result = triage.validateResult(process.env.TRIAGE_RESULT, snapshot, triage.trackedFiles());
             const plan = triage.buildPlan(result, snapshot);
@@ -176,7 +176,7 @@ jobs:
           script: |
             const { readFile } = require('node:fs/promises');
             const { pathToFileURL } = require('node:url');
-            const triage = await import(pathToFileURL(`${process.cwd()}/.github/scripts/issue-triage.mjs`));
+            const triage = await import(pathToFileURL(`${process.cwd()}/.forgejo/scripts/issue-triage.mjs`));
             const snapshot = JSON.parse(await readFile('triage-context/context.json', 'utf8'));
             const applied = await triage.publishResult({ github, repo: context.repo, context: snapshot, raw: process.env.TRIAGE_RESULT, files: triage.trackedFiles() });
             core.info(JSON.stringify(applied));
