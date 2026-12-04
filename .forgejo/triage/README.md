@@ -34,7 +34,7 @@ Candidate retrieval is bounded to recent issues/PRs, two title searches and expl
 ## Local verification
 
 ```sh
-node --test .github/scripts/issue-triage.test.mjs
+node --test .forgejo/scripts/issue-triage.test.mjs
 ```
 
 These dependency-free tests exercise context collection and mocked GitHub publication, including malformed output, unexpected fields, hallucinated references, human-label preservation, comment spoofing, reruns and stale discussions. CI runs them independently of the application tests. They do not call a model provider or modify GitHub issues. A full issue-triage GitHub Actions smoke test requires the configured secret after merge.

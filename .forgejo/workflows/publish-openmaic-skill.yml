@@ -17,16 +17,16 @@ on:
     branches: [main]
     paths:
       - "skills/openmaic/**"
-      - ".github/scripts/check-clawhub-version.mjs"
-      - ".github/scripts/publish-openmaic-skill.sh"
-      - ".github/workflows/publish-openmaic-skill.yml"
+      - ".forgejo/scripts/check-clawhub-version.mjs"
+      - ".forgejo/scripts/publish-openmaic-skill.sh"
+      - ".forgejo/workflows/publish-openmaic-skill.yml"
   push:
     branches: [main]
     paths:
       - "skills/openmaic/**"
-      - ".github/scripts/check-clawhub-version.mjs"
-      - ".github/scripts/publish-openmaic-skill.sh"
-      - ".github/workflows/publish-openmaic-skill.yml"
+      - ".forgejo/scripts/check-clawhub-version.mjs"
+      - ".forgejo/scripts/publish-openmaic-skill.sh"
+      - ".forgejo/workflows/publish-openmaic-skill.yml"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -79,7 +79,7 @@ jobs:
           CLAWHUB=/usr/bin/true \
             PUBLISH_VERSION='' \
             SOURCE_REPO='THU-MAIC/OpenMAIC' \
-            /bin/bash .github/scripts/publish-openmaic-skill.sh
+            /bin/bash .forgejo/scripts/publish-openmaic-skill.sh
 
           compat_dir="$RUNNER_TEMP/clawhub-bash3"
           mkdir -p "$compat_dir"
@@ -104,7 +104,7 @@ jobs:
             PUBLISH_VERSION='0.4.0' \
             RUNNER_TEMP="$compat_dir" \
             SOURCE_REPO='THU-MAIC/OpenMAIC' \
-            /bin/bash .github/scripts/publish-openmaic-skill.sh
+            /bin/bash .forgejo/scripts/publish-openmaic-skill.sh
           if [[ "$(wc -l < "$compat_dir/calls" | tr -d ' ')" != "2" ]] ||
             ! grep -q -- $'--version\t0.4.0\t' "$compat_dir/calls"; then
             echo "::error::Bash 3.2 manual-version path did not reach canonical publish."
@@ -136,8 +136,8 @@ jobs:
 
       - name: Check publish script syntax
         run: |
-          node --check .github/scripts/check-clawhub-version.mjs
-          bash -n .github/scripts/publish-openmaic-skill.sh
+          node --check .forgejo/scripts/check-clawhub-version.mjs
+          bash -n .forgejo/scripts/publish-openmaic-skill.sh
 
       - name: Install ClawHub CLI
         working-directory: ${{ runner.temp }}
@@ -182,7 +182,7 @@ jobs:
             echo "::notice::Skipping $source_commit because skills/openmaic was deleted."
             exit 0
           fi
-          bash .github/scripts/publish-openmaic-skill.sh --dry-run
+          bash .forgejo/scripts/publish-openmaic-skill.sh --dry-run
 
   publish:
     name: Publish to ClawHub
@@ -211,8 +211,8 @@ jobs:
 
       - name: Check publish script syntax
         run: |
-          node --check .github/scripts/check-clawhub-version.mjs
-          bash -n .github/scripts/publish-openmaic-skill.sh
+          node --check .forgejo/scripts/check-clawhub-version.mjs
+          bash -n .forgejo/scripts/publish-openmaic-skill.sh
 
       - name: Install ClawHub CLI
         working-directory: ${{ runner.temp }}
@@ -311,4 +311,4 @@ jobs:
           if [[ "$source_tree" != "$main_tree" ]]; then
             handle_divergence "skills/openmaic changed on main"
           fi
-          bash .github/scripts/publish-openmaic-skill.sh
+          bash .forgejo/scripts/publish-openmaic-skill.sh

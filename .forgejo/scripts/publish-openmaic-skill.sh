@@ -34,7 +34,7 @@ if [[ -n "$PUBLISH_VERSION" ]]; then
   [[ -n "${RUNNER_TEMP:-}" ]] || fail "RUNNER_TEMP is required for version preflight."
   preflight_file="$RUNNER_TEMP/clawhub-version-preflight.json"
   "$CLAWHUB" skill publish "${publish_args[@]}" --dry-run --json | tee "$preflight_file"
-  if ! decision="$(PREFLIGHT_FILE="$preflight_file" node .github/scripts/check-clawhub-version.mjs)"; then
+  if ! decision="$(PREFLIGHT_FILE="$preflight_file" node .forgejo/scripts/check-clawhub-version.mjs)"; then
     exit 1
   fi
   IFS=$'\t' read -r action canonical_version extra <<< "$decision"
