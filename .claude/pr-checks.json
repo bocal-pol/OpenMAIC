@@ -1,0 +1,1 @@
+{"checks": ["cd render-service && npm ci --ignore-scripts --no-audit --no-fund", "node --test .forgejo/scripts/issue-triage.test.mjs"]}
